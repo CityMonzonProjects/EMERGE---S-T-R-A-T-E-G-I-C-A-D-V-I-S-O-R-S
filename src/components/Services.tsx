@@ -61,7 +61,7 @@ function Points({ points, onDark }: { points: string[]; onDark?: boolean }) {
     <ul className={`space-y-2.5 text-sm leading-relaxed ${onDark ? "text-silver-300" : "text-navy-800/80"}`}>
       {points.map((p) => (
         <li key={p} className="flex items-start gap-3">
-          <span aria-hidden="true" className={`mt-2.5 h-px w-4 shrink-0 ${onDark ? "bg-cyan-400" : "bg-cyan-700"}`} />
+          <span aria-hidden="true" className={`mt-[0.55em] size-[6px] shrink-0 rounded-full ${onDark ? "bg-cyan-400" : "bg-cyan-700"}`} />
           {p}
         </li>
       ))}
@@ -93,7 +93,7 @@ export default function Services() {
               Three disciplines. <em className="text-cyan-700">One integrated plan.</em>
             </m.h2>
           </div>
-          <m.p variants={fadeUp} className="text-lg leading-relaxed text-navy-800/80 lg:col-span-5 lg:pb-2">
+          <m.p variants={fadeUp} className="text-lg leading-relaxed text-pretty text-navy-800/80 lg:col-span-5 lg:pb-2">
             We partner with companies that want to grow with clarity, working side by side with your
             team: first we understand, then we prioritize and, finally, we help you execute.
           </m.p>
@@ -115,10 +115,14 @@ export default function Services() {
               name={lead.photo}
               alt={lead.alt}
               sizes="(min-width: 1024px) 55vw, 100vw"
-              className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_30%] opacity-60 grayscale transition-transform duration-1000 group-hover:scale-[1.03]"
+              className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_30%] opacity-50 grayscale transition-transform duration-1000 group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy-950 via-navy-950/80 to-navy-800/40 mix-blend-multiply" />
-            <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-navy-950 to-transparent" />
+            {/* Duotone base: navy multiply layer */}
+            <div className="absolute inset-0 -z-10 bg-navy-800/60 mix-blend-multiply" />
+            {/* Subtle cyan tint at top — reinforces brand duotone */}
+            <div className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-linear-to-b from-cyan-900/30 to-transparent" />
+            {/* Strong vignette at bottom for text legibility */}
+            <div className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-linear-to-t from-navy-950 via-navy-950/85 to-transparent" />
             <div className="flex items-end justify-between gap-6">
               <Icon name={lead.icon} size={44} className="text-white" />
               <span aria-hidden="true" className="font-display text-6xl italic leading-none text-white/25">
@@ -126,7 +130,7 @@ export default function Services() {
               </span>
             </div>
             <h3 className="mt-8 font-display text-4xl leading-tight sm:text-5xl">{lead.title}</h3>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-silver-300">{lead.description}</p>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-pretty text-silver-300">{lead.description}</p>
             <div className="mt-8 border-t border-white/15 pt-6">
               <Points points={lead.points} onDark />
             </div>
@@ -146,7 +150,7 @@ export default function Services() {
                   </span>
                 </div>
                 <h3 className="mt-6 font-display text-3xl leading-tight">{s.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-navy-800/80">{s.description}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-pretty text-navy-800/80">{s.description}</p>
                 <div className="mt-6">
                   <Points points={s.points} />
                 </div>
