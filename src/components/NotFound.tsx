@@ -4,7 +4,7 @@ import Glyph from "./icons/Glyph";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function NotFound() {
-  usePageMeta("Page not found | Emerge Strategic Advisors", true);
+  usePageMeta("Page not found | Emerge Strategic Advisors", { noindex: true });
 
   return (
     <SimplePage>

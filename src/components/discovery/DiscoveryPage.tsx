@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, type Ref } from "react";
 import { PARTS, QUESTION_COUNT, SECTIONS, type Section } from "../../data/workbook";
 import { usePageMeta } from "../../hooks/usePageMeta";
+import { SITE_URL } from "../../config";
 import Glyph from "../icons/Glyph";
 import Icon from "../icons/Icon";
 import type { IconName } from "../icons/names";
@@ -146,7 +147,10 @@ function Heading({ children, headingRef }: { children: ReactNode; headingRef: Re
 }
 
 export default function DiscoveryPage() {
-  usePageMeta("Discovery Workbook | Emerge Strategic Advisors");
+  usePageMeta("Discovery Workbook | Emerge Strategic Advisors", {
+    noindex: true,
+    canonical: `${SITE_URL}/discovery`,
+  });
 
   const [saved] = useState(loadSaved);
   const [answers, setAnswers] = useState<Answers>(() => saved?.answers ?? {});
