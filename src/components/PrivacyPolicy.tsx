@@ -2,6 +2,7 @@
 // DRAFT: describes only what the site does today. Needs legal review before launch.
 import SimplePage from "./SimplePage";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { SITE_URL } from "../config";
 
 const sections = [
   {
@@ -59,7 +60,9 @@ const sections = [
 ];
 
 export default function PrivacyPolicy() {
-  usePageMeta("Privacy Policy | Emerge Strategic Advisors");
+  usePageMeta("Privacy Policy | Emerge Strategic Advisors", {
+    canonical: `${SITE_URL}/privacy`,
+  });
 
   return (
     <SimplePage>

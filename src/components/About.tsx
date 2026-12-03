@@ -42,7 +42,7 @@ export default function About() {
             sizes="(min-width: 1024px) 45vw, 100vw"
             className="aspect-4/3 w-full rounded-[1.75rem] object-cover"
           />
-          <div className="absolute -bottom-14 right-3 w-[48%] overflow-hidden rounded-2xl border-8 border-paper shadow-xl shadow-navy-950/15 sm:-right-6">
+          <div className="absolute -bottom-14 right-3 w-[48%] overflow-hidden rounded-2xl border-[6px] border-paper shadow-2xl shadow-navy-950/20 sm:-right-6">
             <Photo
               name="advisory"
               alt="Two executives in a one-to-one advisory conversation"
@@ -50,12 +50,15 @@ export default function About() {
               className="aspect-4/3 w-full object-cover"
             />
           </div>
-          <figure className="absolute -top-10 left-4 max-w-[17rem] rounded-2xl bg-navy-950 p-6 text-white shadow-2xl shadow-navy-950/25 sm:left-8 lg:-left-6">
-            <blockquote className="font-display text-2xl italic leading-snug">
+          <figure className="absolute -top-10 left-4 max-w-[18rem] rounded-2xl bg-navy-950 p-7 text-white shadow-2xl shadow-navy-950/30 sm:left-8 lg:-left-6">
+            <blockquote className="font-display text-[1.65rem] italic leading-[1.2]">
               A clearer picture.
               <br />
               <span className="text-cyan-400">A stronger strategy.</span>
             </blockquote>
+            <figcaption className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-silver-500">
+              Emerge Strategic Advisors
+            </figcaption>
           </figure>
         </m.div>
 
@@ -76,7 +79,7 @@ export default function About() {
           >
             Strategy built on a <em className="text-cyan-700">clearer picture.</em>
           </m.h2>
-          <m.p variants={fadeUp} className="mt-7 max-w-xl text-lg leading-relaxed text-navy-800/85 sm:text-xl">
+          <m.p variants={fadeUp} className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-navy-800/85 sm:text-xl">
             Emerge Strategic Advisors helps organizations see their business as it really is and
             decide, with confidence, where to grow next.
           </m.p>
@@ -90,8 +93,8 @@ export default function About() {
               >
                 <Icon name={p.icon} size={34} className="mt-0.5 text-navy-950" />
                 <div>
-                  <h3 className="font-display text-2xl leading-tight">{p.label}</h3>
-                  <p className="mt-2 leading-relaxed text-navy-800/80">{p.text}</p>
+                  <h3 className="text-base font-semibold tracking-wide text-navy-950">{p.label}</h3>
+                  <p className="mt-2 leading-relaxed text-pretty text-navy-800/75">{p.text}</p>
                 </div>
               </m.li>
             ))}

@@ -68,7 +68,7 @@ export default function Hero() {
             </Line>
           </h1>
 
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-silver-300 sm:text-xl">
+          <p className="mt-8 max-w-[36rem] text-lg leading-relaxed text-silver-300 text-pretty sm:text-xl">
             We turn complex business challenges into clear, measurable growth, working side by side
             with leadership teams from diagnosis to execution.
           </p>
@@ -91,7 +91,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <p className="mt-8 flex items-center gap-3 text-sm text-silver-400">
+          <p className="mt-8 flex items-center gap-3 text-sm text-silver-500">
             <Icon name="workbook" size={22} className="shrink-0 text-silver-300" />
             Every engagement begins with our Discovery Workbook.
           </p>
@@ -112,7 +112,7 @@ export default function Hero() {
               sizes="(min-width: 1024px) 38vw, 90vw"
               className="aspect-4/5 w-full object-cover"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-navy-950/70 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-navy-950/80 via-navy-950/20 to-transparent" />
           </m.div>
 
           <m.div

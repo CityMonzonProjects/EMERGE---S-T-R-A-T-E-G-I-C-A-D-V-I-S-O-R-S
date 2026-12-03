@@ -210,6 +210,7 @@ export default function QuestionField({ question: q, number, answers, error, onC
             required={q.required}
             autoComplete={q.autoComplete ?? "off"}
             inputMode={q.inputMode}
+            maxLength={q.maxLength ?? (q.type === "email" ? 254 : q.type === "tel" ? 20 : 200)}
             aria-invalid={error ? true : undefined}
             aria-describedby={errorId}
             className={`${control} ${border}`}
@@ -230,6 +231,7 @@ export default function QuestionField({ question: q, number, answers, error, onC
           rows={3}
           value={value}
           onChange={set}
+          maxLength={q.maxLength ?? 3000}
           aria-invalid={error ? true : undefined}
           aria-describedby={errorId}
           className={`${control} ${border} field-sizing-content min-h-28 max-h-[28rem] resize-y leading-relaxed ${

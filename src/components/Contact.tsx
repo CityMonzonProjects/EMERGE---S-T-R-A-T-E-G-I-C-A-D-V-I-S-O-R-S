@@ -74,13 +74,13 @@ function QuickNote() {
             <label htmlFor="note-name" className="mb-2 block text-sm font-medium text-silver-300">
               Name
             </label>
-            <input id="note-name" name="name" type="text" required autoComplete="name" value={form.name} onChange={handleChange} className={inputClasses} />
+            <input id="note-name" name="name" type="text" required autoComplete="name" maxLength={100} value={form.name} onChange={handleChange} className={inputClasses} />
           </div>
           <div>
             <label htmlFor="note-email" className="mb-2 block text-sm font-medium text-silver-300">
               Email
             </label>
-            <input id="note-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={handleChange} className={inputClasses} />
+            <input id="note-email" name="email" type="email" required autoComplete="email" maxLength={254} value={form.email} onChange={handleChange} className={inputClasses} />
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="note-message" className="mb-2 block text-sm font-medium text-silver-300">
@@ -91,6 +91,7 @@ function QuickNote() {
               name="message"
               required
               rows={4}
+              maxLength={2000}
               value={form.message}
               onChange={handleChange}
               className={`${inputClasses} resize-y`}

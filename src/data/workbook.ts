@@ -29,6 +29,7 @@ export type Question = {
   autoComplete?: string;
   inputMode?: "numeric" | "text";
   half?: boolean; // half width from md up
+  maxLength?: number;
 };
 
 export type Section = {

@@ -76,7 +76,7 @@ export default function Process() {
               The 90-Day <em className="text-cyan-400">Roadmap.</em>
             </m.h2>
           </div>
-          <m.p variants={fadeUp} className="text-lg leading-relaxed text-silver-300 lg:col-span-5 lg:pb-2">
+          <m.p variants={fadeUp} className="text-lg leading-relaxed text-pretty text-silver-300 lg:col-span-5 lg:pb-2">
             A structured path from first conversation to measurable results, with clear owners,
             milestones and KPIs at every stage.
           </m.p>
@@ -137,7 +137,7 @@ export default function Process() {
               <ul className="mt-6 space-y-3 leading-relaxed text-silver-300">
                 {phase.points.map((p) => (
                   <li key={p} className="flex items-start gap-3">
-                    <span aria-hidden="true" className="mt-3 h-px w-4 shrink-0 bg-cyan-400" />
+                    <span aria-hidden="true" className="mt-[0.6em] size-[6px] shrink-0 rounded-full bg-cyan-400" />
                     {p}
                   </li>
                 ))}
