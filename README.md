@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# Emerge Strategic Advisors — corporate site
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Single-page corporate site plus `/discovery` (Discovery Workbook), `/privacy` and a 404 page.
 
-Currently, two official plugins are available:
+## Stack
+Vite 8 · React 19 · TypeScript (strict) · Tailwind CSS v4 · framer-motion · Oxlint.
+Requires Node 20.19+ or 22.12+.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Scripts
+- `npm run dev` — local dev server
+- `npm run build` — type-check (`tsc -b`) and production build into `dist/`
+- `npm run lint` — Oxlint
+- `npm run preview` — serve the production build
 
-## React Compiler
+## Deployment
+Netlify (`netlify.toml`). The build generates `dist/__forms.html` for Netlify Forms
+(`contact` and `discovery`) from `src/data/workbook.ts`. Do not create it by hand.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Project rules and design system: see `CLAUDE.md`.
