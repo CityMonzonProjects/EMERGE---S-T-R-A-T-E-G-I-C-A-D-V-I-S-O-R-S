@@ -146,7 +146,11 @@ function Heading({ children, headingRef }: { children: ReactNode; headingRef: Re
 }
 
 export default function DiscoveryPage() {
-  usePageMeta("Discovery Workbook | Emerge Strategic Advisors");
+  usePageMeta("Discovery Workbook | Emerge Strategic Advisors", false, {
+    description:
+      "A guided questionnaire that gives Emerge Strategic Advisors the context to prepare a focused first conversation.",
+    path: "/discovery",
+  });
 
   const [saved] = useState(loadSaved);
   const [answers, setAnswers] = useState<Answers>(() => saved?.answers ?? {});

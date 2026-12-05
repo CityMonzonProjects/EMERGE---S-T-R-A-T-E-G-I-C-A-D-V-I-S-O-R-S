@@ -59,7 +59,10 @@ const sections = [
 ];
 
 export default function PrivacyPolicy() {
-  usePageMeta("Privacy Policy | Emerge Strategic Advisors");
+  usePageMeta("Privacy Policy | Emerge Strategic Advisors", false, {
+    description: "How Emerge Strategic Advisors collects, uses and protects information shared through this site.",
+    path: "/privacy",
+  });
 
   return (
     <SimplePage>
