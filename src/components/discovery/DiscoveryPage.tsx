@@ -124,11 +124,15 @@ function Contents({
 }
 
 function SavedNote({ state }: { state: "idle" | "saved" | "unavailable" }) {
-  if (state === "idle") return null;
+  // The live region stays mounted so screen readers announce its changes.
   return (
-    <p className="inline-flex items-center gap-1.5 text-xs text-navy-800/70">
-      <Glyph name={state === "saved" ? "check" : "info"} size={14} />
-      {state === "saved" ? "Saved on this device" : "Autosave is unavailable in this browser"}
+    <p role="status" className="inline-flex items-center gap-1.5 text-xs text-navy-800/70">
+      {state !== "idle" && (
+        <>
+          <Glyph name={state === "saved" ? "check" : "info"} size={14} />
+          {state === "saved" ? "Saved on this device" : "Autosave is unavailable in this browser"}
+        </>
+      )}
     </p>
   );
 }

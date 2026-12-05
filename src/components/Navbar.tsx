@@ -86,7 +86,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={active ? "true" : undefined}
+                aria-current={active ? "location" : undefined}
                 className={`relative py-2 text-sm font-medium transition-colors duration-300 ${
                   active ? "text-white" : "text-silver-300 hover:text-white"
                 }`}
