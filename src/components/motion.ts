@@ -15,4 +15,9 @@ export const fadeUp: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
+export const fadePlain: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 1, ease: EASE } },
+};
+
 export const inView = { once: true, amount: 0.25 } as const;

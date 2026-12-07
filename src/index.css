@@ -59,6 +59,11 @@ body {
   stroke: var(--icon-accent, var(--color-cyan-500));
 }
 
+/* Optical sizing improves Newsreader rendering at large display sizes */
+.font-display {
+  font-optical-sizing: auto;
+}
+
 ::selection {
   background: var(--color-cyan-500);
   color: var(--color-navy-950);

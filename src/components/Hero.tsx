@@ -1,9 +1,10 @@
 // Ruta: src/components/Hero.tsx
 import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { m } from "framer-motion";
 import { PARTS, SECTIONS } from "../data/workbook";
 import Eyebrow from "./Eyebrow";
-import Photo from "./Photo";
+import Photo, { type PhotoName } from "./Photo";
 import Glyph from "./icons/Glyph";
 import Icon from "./icons/Icon";
 import type { IconName } from "./icons/names";
@@ -15,7 +16,15 @@ const disciplines: { icon: IconName; label: string }[] = [
   { icon: "operations", label: "Operational Optimization" },
 ];
 
-// Headline line that slides up from behind a mask
+type Slide = { name: PhotoName; alt: string };
+const SLIDES: Slide[] = [
+  { name: "executive",  alt: "Business executive in a dark suit, fastening his jacket" },
+  { name: "boardroom",  alt: "Leadership team meeting around a long boardroom table" },
+  { name: "advisory",   alt: "Two executives in a one-to-one advisory conversation" },
+  { name: "success",    alt: "Two colleagues celebrating a business result" },
+  { name: "handshake",  alt: "Two business partners shaking hands" },
+];
+
 function Line({ children, delay, className = "" }: { children: ReactNode; delay: number; className?: string }) {
   return (
     <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
@@ -32,24 +41,32 @@ function Line({ children, delay, className = "" }: { children: ReactNode; delay:
 }
 
 const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, ease: EASE, delay },
+  transition: { duration: 1, ease: EASE, delay },
 });
 
 export default function Hero() {
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setSlide(s => (s + 1) % SLIDES.length), 5500);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section
       id="inicio"
-      className="relative isolate overflow-hidden bg-navy-950 bg-[radial-gradient(70%_55%_at_85%_0%,rgba(0,194,255,0.12),transparent_70%)]"
+      className="relative isolate overflow-hidden bg-navy-950 bg-[radial-gradient(70%_55%_at_85%_0%,rgba(0,194,255,0.10),transparent_70%)]"
     >
-      {/* Column guides: the page's 12-column grid, drawn as hairlines */}
+      {/* Column guides */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="mx-auto grid h-full max-w-7xl grid-cols-4 px-5 sm:px-8 lg:grid-cols-12">
           {Array.from({ length: 12 }, (_, i) => (
             <span
               key={i}
-              className={`border-l border-white/[0.045] ${i >= 4 ? "hidden lg:block" : ""} ${
+              className={`border-l border-white/[0.035] ${i >= 4 ? "hidden lg:block" : ""} ${
                 i === 3 ? "border-r lg:border-r-0" : ""
               } ${i === 11 ? "border-r" : ""}`}
             />
@@ -58,19 +75,20 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto grid max-w-7xl gap-16 px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:grid-cols-12 lg:gap-8 lg:pb-28">
+        {/* Text column */}
         <div className="flex flex-col justify-center lg:col-span-7 lg:pr-6">
           <Eyebrow onDark>Strategic Advisory Firm</Eyebrow>
 
-          <h1 className="mt-8 font-display text-[clamp(3rem,7vw,6rem)] font-normal leading-[0.95] tracking-[-0.025em] text-white">
+          <h1 className="mt-8 font-display text-[clamp(3rem,7vw,6rem)] font-normal leading-[0.9] tracking-[-0.03em] text-white">
             <Line delay={0.05}>Clear Strategy.</Line>
             <Line delay={0.18} className="italic text-cyan-400">
               Real Growth.
             </Line>
           </h1>
 
-          <p className="mt-8 max-w-[36rem] text-lg leading-relaxed text-silver-300 text-pretty sm:text-xl">
-            We turn complex business challenges into clear, measurable growth, working side by side
-            with leadership teams from diagnosis to execution.
+          <p className="mt-8 max-w-[34rem] text-[1.0625rem] leading-[1.78] text-silver-300 text-pretty">
+            We turn complex business challenges into clear, measurable growth—working side by side
+            with leadership teams from diagnosis through execution.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -97,36 +115,32 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Photo collage */}
-        <div className="relative mx-auto mb-10 w-full max-w-md sm:max-w-lg lg:col-span-5 lg:mb-0 lg:max-w-none">
+        {/* Photo carousel */}
+        <div className="relative mx-auto w-full max-w-md sm:max-w-lg lg:col-span-5 lg:max-w-none">
           <m.div
-            initial={{ scale: 1.06 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.4, ease: EASE, delay: 0.25 }}
-            className="relative overflow-hidden rounded-[1.75rem]"
+            initial={{ scale: 1.04, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
+            className="relative overflow-hidden rounded-[1.75rem] shadow-2xl shadow-black/50 ring-1 ring-inset ring-white/[0.08]"
           >
-            <Photo
-              name="executive"
-              alt="Business executive in a dark suit, fastening his jacket"
-              priority
-              sizes="(min-width: 1024px) 38vw, 90vw"
-              className="aspect-4/5 w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-navy-950/80 via-navy-950/20 to-transparent" />
+            <div className="relative aspect-4/5 w-full">
+              {SLIDES.map((s, i) => (
+                <Photo
+                  key={s.name}
+                  name={s.name}
+                  alt={i === 0 ? s.alt : ""}
+                  priority={i === 0}
+                  sizes="(min-width: 1024px) 38vw, 90vw"
+                  className={`absolute inset-0 h-full w-full object-cover object-[50%_25%] transition-opacity duration-[1500ms] ease-in-out ${
+                    i === slide ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-950/65 via-transparent to-navy-950/15" />
+            </div>
           </m.div>
 
-          <m.div
-            {...rise(0.7)}
-            className="absolute -bottom-10 -left-3 w-[56%] overflow-hidden rounded-2xl border-[6px] border-navy-950 shadow-2xl shadow-black/40 sm:-left-10"
-          >
-            <Photo
-              name="handshake"
-              alt="Two business partners shaking hands"
-              sizes="(min-width: 1024px) 20vw, 50vw"
-              className="aspect-4/3 w-full object-cover"
-            />
-          </m.div>
-
+          {/* Workbook card */}
           <m.div
             {...rise(0.95)}
             className="absolute -right-2 top-6 w-60 rounded-2xl border border-white/10 bg-navy-950/85 p-5 shadow-2xl shadow-black/30 backdrop-blur-md sm:-right-6 sm:top-10"
@@ -148,24 +162,24 @@ export default function Hero() {
       </div>
 
       {/* The three disciplines */}
-      <div className="relative border-t border-white/10">
+      <div className="relative border-t border-white/[0.08]">
         <ul className="mx-auto grid max-w-7xl px-5 sm:grid-cols-3 sm:px-8">
           {disciplines.map((d, i) => (
-            <li key={d.label} className={`border-white/10 ${i > 0 ? "border-t sm:border-l sm:border-t-0" : ""}`}>
+            <li key={d.label} className={`border-white/[0.08] ${i > 0 ? "border-t sm:border-l sm:border-t-0" : ""}`}>
               <a
                 href="#servicios"
-                className={`group flex items-center gap-4 py-6 text-silver-300 transition-colors hover:text-white ${
+                className={`group flex items-center gap-4 py-7 text-silver-400 transition-colors hover:text-white ${
                   i > 0 ? "sm:pl-6 lg:pl-8" : ""
                 }`}
               >
-                <span aria-hidden="true" className="font-display text-sm italic text-cyan-400">
+                <span aria-hidden="true" className="font-display text-sm italic text-cyan-400/70">
                   0{i + 1}
                 </span>
-                <Icon name={d.icon} size={28} />
-                <span className="text-sm font-semibold tracking-wide sm:text-[15px]">{d.label}</span>
+                <Icon name={d.icon} size={26} />
+                <span className="text-[13px] font-medium tracking-[0.03em]">{d.label}</span>
                 <Glyph
                   name="arrowRight"
-                  size={16}
+                  size={15}
                   className="ml-auto opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
                 />
               </a>

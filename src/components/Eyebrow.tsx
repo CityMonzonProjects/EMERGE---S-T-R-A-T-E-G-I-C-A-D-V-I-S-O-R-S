@@ -13,7 +13,7 @@ export default function Eyebrow({
 }) {
   return (
     <p
-      className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] ${
+      className={`flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.15em] ${
         onDark ? "text-silver-400" : "text-navy-800/75"
       }`}
     >
