@@ -31,7 +31,7 @@ const SLIDES: Slide[] = [
 
 function Line({ children, delay, className = "" }: { children: ReactNode; delay: number; className?: string }) {
   return (
-    <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+    <span className="block overflow-hidden pb-[0.3em] -mb-[0.3em]">
       <m.span
         className={`block ${className}`}
         initial={{ y: "110%" }}
@@ -127,7 +127,7 @@ export default function Hero() {
             transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
             className="relative overflow-hidden rounded-[1.75rem] shadow-2xl shadow-black/50 ring-1 ring-inset ring-white/[0.08]"
           >
-            <div className="relative aspect-4/5 w-full">
+            <div className="relative aspect-4/5 w-full lg:aspect-square">
               {SLIDES.map((s, i) => (
                 <Photo
                   key={s.name}
