@@ -2,7 +2,7 @@
 // Closing section: the Discovery Workbook is the main way to start. A short
 // note form stays available (collapsed) for quick questions and privacy
 // requests, since the site publishes no email or phone.
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { m } from "framer-motion";
 import { PARTS } from "../data/workbook";
 import Eyebrow from "./Eyebrow";
@@ -10,7 +10,7 @@ import Photo from "./Photo";
 import Glyph from "./icons/Glyph";
 import Icon from "./icons/Icon";
 import type { IconName } from "./icons/names";
-import { fadeUp, inView, stagger } from "./motion";
+import { fadePlain, fadeUp, inView, stagger } from "./motion";
 
 type NoteData = { name: string; email: string; message: string };
 type Status = "idle" | "sending" | "sent" | "error";
@@ -24,19 +24,25 @@ const steps: { icon: IconName; title: string; text: string }[] = [
 ];
 
 const inputClasses =
-  "w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3.5 text-white placeholder:text-silver-500 transition-colors focus:border-cyan-500";
+  "w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 text-white placeholder:text-silver-500/60 transition-colors focus:border-cyan-500/70 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-cyan-500/20";
+
+const labelClasses = "mb-2 block text-[11px] font-medium uppercase tracking-[0.1em] text-silver-500";
 
 function QuickNote() {
   const [form, setForm] = useState<NoteData>(emptyNote);
   const [status, setStatus] = useState<Status>("idle");
+  const [chars, setChars] = useState(0);
+  const resetRef = useRef<HTMLButtonElement>(null);
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (name === "message") setChars(value.length);
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (new FormData(e.currentTarget).get("bot-field")) return; // spam trap
-
+    if (new FormData(e.currentTarget).get("bot-field")) return;
     setStatus("sending");
     try {
       const res = await fetch("/__forms.html", {
@@ -47,45 +53,92 @@ function QuickNote() {
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       setForm(emptyNote);
+      setChars(0);
+      setTimeout(() => resetRef.current?.focus(), 50);
     } catch {
       setStatus("error");
     }
   };
 
-  return (
-    <details className="group mt-10 rounded-2xl border border-white/12 bg-white/[0.03]">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 text-sm font-semibold text-white sm:px-6 [&::-webkit-details-marker]:hidden">
-        <span className="flex items-center gap-3">
-          <Icon name="conversation" size={24} className="text-silver-300" />
-          Have a quick question first? Send us a short note.
-        </span>
-        <Glyph name="chevronDown" size={18} className="shrink-0 text-silver-400 transition-transform group-open:rotate-180" />
-      </summary>
+  if (status === "sent") {
+    return (
+      <div className="mt-10 rounded-2xl border border-cyan-500/25 bg-cyan-500/[0.05] p-6" role="status">
+        <div className="flex items-start gap-4">
+          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-cyan-500/15 text-cyan-400">
+            <Glyph name="check" size={16} />
+          </span>
+          <div>
+            <p className="font-semibold text-white">We received your note.</p>
+            <p className="mt-1 text-sm leading-relaxed text-silver-400">
+              An advisor will follow up within one business day.
+            </p>
+          </div>
+        </div>
+        <button
+          ref={resetRef}
+          onClick={() => setStatus("idle")}
+          className="mt-5 text-sm font-medium text-cyan-400 underline-offset-4 hover:text-cyan-300 hover:underline focus:outline-none focus-visible:underline"
+        >
+          Send another message
+        </button>
+      </div>
+    );
+  }
 
-      <form name="contact" method="POST" onSubmit={handleSubmit} className="border-t border-white/10 p-5 sm:p-6">
-        <p aria-hidden="true" className="sr-only">
+  return (
+    <div className="mt-10 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-5 sm:p-6">
+      <div className="mb-5 flex items-center gap-3 border-b border-white/[0.08] pb-5">
+        <Icon name="conversation" size={22} className="shrink-0 text-silver-300" />
+        <p className="text-sm font-semibold text-white">Have a question first? Send us a short note.</p>
+      </div>
+
+      <form name="contact" method="POST" onSubmit={handleSubmit} noValidate>
+        {/* Spam trap — hidden from real users */}
+        <p className="sr-only" aria-hidden="true">
           <label>
-            Do not fill this field if you are human
+            Leave this blank
             <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
           </label>
         </p>
+
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="note-name" className="mb-2 block text-sm font-medium text-silver-300">
-              Name
-            </label>
-            <input id="note-name" name="name" type="text" required autoComplete="name" maxLength={100} value={form.name} onChange={handleChange} className={inputClasses} />
+            <label htmlFor="note-name" className={labelClasses}>Name</label>
+            <input
+              id="note-name"
+              name="name"
+              type="text"
+              required
+              autoComplete="name"
+              maxLength={100}
+              value={form.name}
+              onChange={handleChange}
+              placeholder="Your name"
+              className={inputClasses}
+            />
           </div>
           <div>
-            <label htmlFor="note-email" className="mb-2 block text-sm font-medium text-silver-300">
-              Email
-            </label>
-            <input id="note-email" name="email" type="email" required autoComplete="email" maxLength={254} value={form.email} onChange={handleChange} className={inputClasses} />
+            <label htmlFor="note-email" className={labelClasses}>Work email</label>
+            <input
+              id="note-email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              maxLength={254}
+              value={form.email}
+              onChange={handleChange}
+              placeholder="you@company.com"
+              className={inputClasses}
+            />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="note-message" className="mb-2 block text-sm font-medium text-silver-300">
-              Message
-            </label>
+            <div className="mb-2 flex items-baseline justify-between">
+              <label htmlFor="note-message" className={labelClasses}>Message</label>
+              <span aria-hidden="true" className={`text-[11px] tabular-nums transition-colors ${chars > 1800 ? "text-amber-400" : "text-silver-500/60"}`}>
+                {chars}/2000
+              </span>
+            </div>
             <textarea
               id="note-message"
               name="message"
@@ -94,34 +147,31 @@ function QuickNote() {
               maxLength={2000}
               value={form.message}
               onChange={handleChange}
-              className={`${inputClasses} resize-y`}
+              placeholder="Tell us about your business and what you're trying to solve."
+              className={`${inputClasses} resize-none`}
             />
           </div>
         </div>
-        <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
+
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <button
             type="submit"
             disabled={status === "sending"}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 text-sm font-semibold text-white transition-colors hover:border-cyan-400 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-sm font-semibold text-white transition-all hover:border-cyan-400/60 hover:bg-white/[0.07] disabled:cursor-not-allowed disabled:opacity-50 max-sm:w-full"
           >
-            <Glyph name="send" size={16} />
+            <Glyph name="send" size={15} />
             {status === "sending" ? "Sending…" : "Send note"}
           </button>
-          <div aria-live="polite" className="text-sm">
+          <div aria-live="polite" className="min-h-[1.25rem] text-sm">
             {status === "error" && (
               <p role="alert" className="font-medium text-red-300">
-                Something went wrong and your note was not sent. Please try again in a moment.
-              </p>
-            )}
-            {status === "sent" && (
-              <p role="status" className="font-medium text-cyan-400">
-                Thank you. Your note has been sent and we will be in touch soon.
+                Something went wrong. Please try again.
               </p>
             )}
           </div>
         </div>
       </form>
-    </details>
+    </div>
   );
 }
 
@@ -188,7 +238,7 @@ export default function Contact() {
           >
             Ready to accelerate <em className="text-cyan-400">your growth?</em>
           </m.h2>
-          <m.p variants={fadeUp} className="mt-7 max-w-xl text-lg leading-relaxed text-silver-300">
+          <m.p variants={fadePlain} className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-silver-300">
             We work with leaders who are ready to look closely at their business. The first step is
             our Discovery Workbook: a guided walk through your company, goals, finances, marketing,
             customers and operations, so our first conversation starts from your reality.

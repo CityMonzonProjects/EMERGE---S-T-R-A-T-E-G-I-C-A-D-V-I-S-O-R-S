@@ -16,7 +16,14 @@ export type PhotoName =
   | "growth-chart"
   | "workshop"
   | "skyline"
-  | "success";
+  | "success"
+  | "team-aerial"
+  | "analytics-room"
+  | "desk-review"
+  | "charts-overhead"
+  | "deal-close"
+  | "planning-table"
+  | "insights-overview";
 
 type PhotoProps = {
   name: PhotoName;
