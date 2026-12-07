@@ -4,7 +4,7 @@ import Eyebrow from "./Eyebrow";
 import Photo from "./Photo";
 import Icon from "./icons/Icon";
 import type { IconName } from "./icons/names";
-import { EASE, fadeUp, inView, stagger } from "./motion";
+import { EASE, fadePlain, fadeUp, inView, stagger } from "./motion";
 
 type Phase = { days: string; title: string; icon: IconName; points: string[] };
 
@@ -76,7 +76,7 @@ export default function Process() {
               The 90-Day <em className="text-cyan-400">Roadmap.</em>
             </m.h2>
           </div>
-          <m.p variants={fadeUp} className="text-lg leading-relaxed text-pretty text-silver-300 lg:col-span-5 lg:pb-2">
+          <m.p variants={fadePlain} className="text-lg leading-relaxed text-pretty text-silver-300 lg:col-span-5 lg:pb-2">
             A structured path from first conversation to measurable results, with clear owners,
             milestones and KPIs at every stage.
           </m.p>

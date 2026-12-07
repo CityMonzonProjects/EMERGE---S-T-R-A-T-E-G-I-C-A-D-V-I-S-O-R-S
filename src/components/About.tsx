@@ -4,7 +4,7 @@ import Eyebrow from "./Eyebrow";
 import Photo from "./Photo";
 import Icon from "./icons/Icon";
 import type { IconName } from "./icons/names";
-import { fadeUp, inView, stagger } from "./motion";
+import { fadePlain, fadeUp, inView, stagger } from "./motion";
 
 const pillars: { icon: IconName; label: string; text: string }[] = [
   {
@@ -79,7 +79,7 @@ export default function About() {
           >
             Strategy built on a <em className="text-cyan-700">clearer picture.</em>
           </m.h2>
-          <m.p variants={fadeUp} className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-navy-800/85 sm:text-xl">
+          <m.p variants={fadePlain} className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-navy-800/85 sm:text-xl">
             Emerge Strategic Advisors helps organizations see their business as it really is and
             decide, with confidence, where to grow next.
           </m.p>

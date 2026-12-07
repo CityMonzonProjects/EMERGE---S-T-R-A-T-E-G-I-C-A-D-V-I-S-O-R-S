@@ -4,7 +4,7 @@ import Eyebrow from "./Eyebrow";
 import Photo, { type PhotoName } from "./Photo";
 import Icon from "./icons/Icon";
 import type { IconName } from "./icons/names";
-import { EASE, fadeUp, inView, stagger } from "./motion";
+import { EASE, fadePlain, fadeUp, inView, stagger } from "./motion";
 
 type Service = {
   title: string;
@@ -93,7 +93,7 @@ export default function Services() {
               Three disciplines. <em className="text-cyan-700">One integrated plan.</em>
             </m.h2>
           </div>
-          <m.p variants={fadeUp} className="text-lg leading-relaxed text-pretty text-navy-800/80 lg:col-span-5 lg:pb-2">
+          <m.p variants={fadePlain} className="text-lg leading-relaxed text-pretty text-navy-800/80 lg:col-span-5 lg:pb-2">
             We partner with companies that want to grow with clarity, working side by side with your
             team: first we understand, then we prioritize and, finally, we help you execute.
           </m.p>
