@@ -18,11 +18,15 @@ const disciplines: { icon: IconName; label: string }[] = [
 
 type Slide = { name: PhotoName; alt: string };
 const SLIDES: Slide[] = [
-  { name: "executive",  alt: "Business executive in a dark suit, fastening his jacket" },
-  { name: "boardroom",  alt: "Leadership team meeting around a long boardroom table" },
-  { name: "advisory",   alt: "Two executives in a one-to-one advisory conversation" },
-  { name: "success",    alt: "Two colleagues celebrating a business result" },
-  { name: "handshake",  alt: "Two business partners shaking hands" },
+  { name: "executive",        alt: "Business executive in a dark suit, fastening his jacket" },
+  { name: "analytics-room",   alt: "Executive presenting an analytics dashboard to her team" },
+  { name: "team-aerial",      alt: "Leadership team collaborating around a conference table, overhead view" },
+  { name: "desk-review",      alt: "Two advisors working through documents and laptops at a desk" },
+  { name: "planning-table",   alt: "Strategic planning session with documents and reports on a table" },
+  { name: "charts-overhead",  alt: "Business analysts reviewing performance charts and reports" },
+  { name: "deal-close",       alt: "Two business partners closing a deal with a handshake" },
+  { name: "handshake",        alt: "Two business partners shaking hands" },
+  { name: "insights-overview",alt: "Strategic overview combining data and digital insight" },
 ];
 
 function Line({ children, delay, className = "" }: { children: ReactNode; delay: number; className?: string }) {
