@@ -36,6 +36,7 @@ const btnPrimary =
 const btnGhost =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-navy-950/5";
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700";
+const stepEyebrow = "text-xs font-semibold uppercase tracking-[0.2em] text-navy-800/70";
 
 function StatusMark({ status, active }: { status: SectionStatus; active?: boolean }) {
   if (status === "complete") {
@@ -473,7 +474,7 @@ export default function DiscoveryPage() {
           next(section);
         }}
       >
-        <p className={eyebrow}>
+        <p className={stepEyebrow}>
           Part {partIndex + 1} of {PARTS.length} · {part.title}
         </p>
         {firstOfPart && <p className="mt-2 text-sm text-navy-800/75">{part.summary}</p>}

@@ -106,7 +106,7 @@ export default function Hero() {
               </span>
             </a>
             <a
-              href="#proceso"
+              href="#process"
               className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-base font-medium text-white transition-colors hover:border-white/60 hover:bg-white/5"
             >
               How We Work
@@ -171,7 +171,7 @@ export default function Hero() {
           {disciplines.map((d, i) => (
             <li key={d.label} className={`border-white/[0.08] ${i > 0 ? "border-t sm:border-l sm:border-t-0" : ""}`}>
               <a
-                href="#servicios"
+                href="#services"
                 className={`group flex items-center gap-4 py-7 text-silver-400 transition-colors hover:text-white ${
                   i > 0 ? "sm:pl-6 lg:pl-8" : ""
                 }`}

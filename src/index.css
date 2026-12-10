@@ -26,8 +26,8 @@
   /* Warm off-white for light editorial sections */
   --color-paper: #f5f4ef;
 
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Merriweather", ui-serif, Georgia, serif;
 }
 
 html {

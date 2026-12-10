@@ -78,7 +78,7 @@ export default function ClientGuide() {
               <div className="mt-4">
                 <p className="font-semibold">Have a question first?</p>
                 <a
-                  href="#contacto"
+                  href="#contact"
                   className="group mt-1 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-navy-950"
                 >
                   Send us a short note
@@ -125,11 +125,11 @@ export default function ClientGuide() {
                   role="region"
                   aria-labelledby={`faq-button-${index}`}
                   inert={!isOpen}
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                  className={`grid transition-[grid-template-rows] duration-[350ms] ease-out ${
                     isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
                 >
-                  <div className="overflow-hidden">
+                  <div className="min-h-0 overflow-hidden">
                     <p className="max-w-2xl pb-8 pl-12 pr-4 text-lg leading-relaxed text-navy-800/80 sm:pl-15 sm:pr-16">
                       {faq.answer}
                     </p>

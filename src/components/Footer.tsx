@@ -3,14 +3,14 @@ import Glyph from "./icons/Glyph";
 
 const explore = [
   { label: "About", href: "/#about" },
-  { label: "Services", href: "/#servicios" },
-  { label: "Process", href: "/#proceso" },
+  { label: "Services", href: "/#services" },
+  { label: "Process", href: "/#process" },
   { label: "Client Guide", href: "/#guide" },
 ];
 
 const start = [
   { label: "Discovery Workbook", href: "/discovery" },
-  { label: "Send a short note", href: "/#contacto" },
+  { label: "Send a short note", href: "/#contact" },
   { label: "Privacy Policy", href: "/privacy" },
 ];
 
