@@ -45,7 +45,7 @@ const markers = [0, 30, 60, 90];
 
 export default function Process() {
   return (
-    <section id="proceso" className="relative isolate scroll-mt-24 overflow-hidden bg-navy-950 py-24 text-white sm:py-32">
+    <section id="process" className="relative isolate scroll-mt-24 overflow-hidden bg-navy-950 py-24 text-white sm:py-32">
       <Photo name="skyline" alt="" sizes="100vw" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-30" />
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy-950 via-navy-950/80 to-navy-950" />
       <span

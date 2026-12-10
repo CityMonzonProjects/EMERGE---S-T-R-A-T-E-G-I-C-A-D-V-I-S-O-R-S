@@ -87,10 +87,7 @@ function QuickNote() {
 
   return (
     <div className="mt-10 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-5 sm:p-6">
-      <div className="mb-5 flex items-center gap-3 border-b border-white/[0.08] pb-5">
-        <Icon name="conversation" size={22} className="shrink-0 text-silver-300" />
-        <p className="text-sm font-semibold text-white">Have a question first? Send us a short note.</p>
-      </div>
+      <p className="mb-5 border-b border-white/[0.08] pb-5 text-sm font-semibold text-white">Have a quick question? Send a note.</p>
 
       <form name="contact" method="POST" onSubmit={handleSubmit} noValidate>
         {/* Spam trap — hidden from real users */}
@@ -135,7 +132,7 @@ function QuickNote() {
           <div className="sm:col-span-2">
             <div className="mb-2 flex items-baseline justify-between">
               <label htmlFor="note-message" className={labelClasses}>Message</label>
-              <span aria-hidden="true" className={`text-[11px] tabular-nums transition-colors ${chars > 1800 ? "text-amber-400" : "text-silver-500/60"}`}>
+              <span aria-hidden="true" className={`text-[11px] tabular-nums transition-colors duration-500 ${chars > 1600 ? "text-amber-400" : "text-silver-500/60"}`}>
                 {chars}/2000
               </span>
             </div>
@@ -153,23 +150,18 @@ function QuickNote() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cyan-500 px-7 text-sm font-semibold text-navy-950 transition-colors hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50 max-sm:w-full"
-          >
-            <Glyph name="send" size={15} />
-            {status === "sending" ? "Sending…" : "Send note"}
-          </button>
-          <div aria-live="polite" className="min-h-[1.25rem] text-sm">
-            {status === "error" && (
-              <p role="alert" className="font-medium text-red-300">
-                Something went wrong. Please try again.
-              </p>
-            )}
-          </div>
-        </div>
+        {status === "error" && (
+          <p role="alert" className="mt-4 text-sm font-medium text-red-300">
+            Something went wrong. Please try again.
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="mt-5 w-full border-t border-white/15 pt-4 text-left text-sm font-medium text-silver-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {status === "sending" ? "Sending…" : "Send your note →"}
+        </button>
       </form>
     </div>
   );
@@ -178,7 +170,7 @@ function QuickNote() {
 export default function Contact() {
   return (
     <section
-      id="contacto"
+      id="contact"
       className="relative isolate scroll-mt-24 overflow-hidden bg-navy-900 bg-[radial-gradient(60%_50%_at_0%_100%,rgba(0,194,255,0.08),transparent_70%)] py-24 text-white sm:py-32"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-20 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">

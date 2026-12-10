@@ -73,7 +73,7 @@ export default function Services() {
   const [lead, ...rest] = services;
 
   return (
-    <section id="servicios" className="on-light scroll-mt-24 bg-white py-24 text-navy-950 sm:py-32">
+    <section id="services" className="on-light scroll-mt-24 bg-white py-24 text-navy-950 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <m.div
           variants={stagger}

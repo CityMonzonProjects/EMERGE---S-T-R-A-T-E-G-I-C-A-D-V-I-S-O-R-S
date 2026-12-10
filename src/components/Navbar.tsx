@@ -5,8 +5,8 @@ import Glyph from "./icons/Glyph";
 
 const links = [
   { label: "About", href: "#about", id: "about" },
-  { label: "Services", href: "#servicios", id: "servicios" },
-  { label: "Process", href: "#proceso", id: "proceso" },
+  { label: "Services", href: "#services", id: "services" },
+  { label: "Process", href: "#process", id: "process" },
   { label: "Client Guide", href: "#guide", id: "guide" },
 ];
 
