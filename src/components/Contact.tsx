@@ -157,7 +157,7 @@ function QuickNote() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-sm font-semibold text-white transition-all hover:border-cyan-400/60 hover:bg-white/[0.07] disabled:cursor-not-allowed disabled:opacity-50 max-sm:w-full"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cyan-500 px-7 text-sm font-semibold text-navy-950 transition-colors hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50 max-sm:w-full"
           >
             <Glyph name="send" size={15} />
             {status === "sending" ? "Sending…" : "Send note"}
