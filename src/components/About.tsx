@@ -34,7 +34,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={inView}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative order-2 mb-14 lg:sticky lg:top-32 lg:order-1 lg:col-span-6 lg:mb-0 lg:self-start lg:mt-16"
+          className="relative order-2 pb-14 sm:pb-16 lg:sticky lg:top-32 lg:order-1 lg:col-span-6 lg:self-start lg:mt-16 lg:pb-0"
         >
           <Photo
             name="boardroom"
@@ -42,7 +42,7 @@ export default function About() {
             sizes="(min-width: 1024px) 45vw, 100vw"
             className="aspect-4/3 w-full rounded-[1.75rem] object-cover"
           />
-          <div className="absolute -bottom-14 right-3 w-[48%] overflow-hidden rounded-2xl border-[6px] border-paper shadow-2xl shadow-navy-950/20 sm:-right-6">
+          <div className="absolute -bottom-14 right-3 hidden w-[48%] overflow-hidden rounded-2xl border-[6px] border-paper shadow-2xl shadow-navy-950/20 sm:block sm:-right-6">
             <Photo
               name="advisory"
               alt="Two executives in a one-to-one advisory conversation"
@@ -50,7 +50,7 @@ export default function About() {
               className="aspect-4/3 w-full object-cover"
             />
           </div>
-          <figure className="absolute -top-10 left-4 max-w-[18rem] rounded-2xl bg-navy-950 p-7 text-white shadow-2xl shadow-navy-950/30 sm:left-8 lg:-left-6">
+          <figure className="absolute -top-10 left-4 hidden max-w-[18rem] rounded-2xl bg-navy-950 p-7 text-white shadow-2xl shadow-navy-950/30 sm:block sm:left-8 lg:-left-6">
             <blockquote className="font-display text-[1.65rem] italic leading-[1.2]">
               A clearer picture.
               <br />

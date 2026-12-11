@@ -1,7 +1,7 @@
 // Ruta: src/components/Hero.tsx
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { m, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(
@@ -53,14 +53,42 @@ function Line({ children, delay, className = "" }: { children: ReactNode; delay:
 export default function Hero() {
   const isMobile = useMediaQuery("(max-width: 1023px)");
   const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Timer-based carousel: starts when section enters viewport, pauses when it
+  // leaves, stops at last slide (no loop), desktop only.
+  useEffect(() => {
+    if (isMobile) return;
+    const section = sectionRef.current;
+    if (!section) return;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    const start = () => {
+      if (timer !== null) return;
+      timer = setInterval(() => {
+        setActiveIndex((prev) => {
+          if (prev >= SLIDES.length - 1) {
+            clearInterval(timer!);
+            timer = null;
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 4000);
+    };
+    const stop = () => { if (timer !== null) { clearInterval(timer); timer = null; } };
+
+    const obs = new IntersectionObserver(
+      ([entry]) => { entry.isIntersecting ? start() : stop(); },
+      { threshold: 0.3 },
+    );
+    obs.observe(section);
+    return () => { obs.disconnect(); stop(); };
+  }, [isMobile]);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
-  });
-  const rawIndex = useTransform(scrollYProgress, [0, 0.33, 0.66, 1], [0, 1, 2, 2]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  useMotionValueEvent(rawIndex, "change", (v) => {
-    if (!isMobile) setActiveIndex(Math.round(v));
   });
   const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
 
