@@ -12,6 +12,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import NotFound from "./components/NotFound";
+import DiscoverySkeleton from "./components/DiscoverySkeleton";
 
 // The workbook is a large, self-contained page: load it only when visited
 const DiscoveryPage = lazy(() => import("./components/discovery/DiscoveryPage"));
@@ -47,7 +48,7 @@ function Page({ path }: { path: string }) {
   }
   if (path === "/discovery") {
     return (
-      <Suspense fallback={<div className="min-h-svh bg-paper" aria-busy="true" />}>
+      <Suspense fallback={<DiscoverySkeleton />}>
         <DiscoveryPage />
       </Suspense>
     );

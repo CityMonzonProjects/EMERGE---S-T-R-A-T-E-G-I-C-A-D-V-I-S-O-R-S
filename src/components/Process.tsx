@@ -115,17 +115,31 @@ export default function Process() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="mt-16 grid gap-12 lg:mt-20 lg:grid-cols-3 lg:gap-0"
+          className="relative mt-16 grid lg:mt-20 lg:grid-cols-3 lg:gap-0"
         >
+          {/* Mobile: continuous static gray line */}
+          <span aria-hidden="true" className="pointer-events-none absolute left-0 top-[6px] bottom-0 w-px bg-white/15 lg:hidden" />
+          {/* Mobile: animated cyan progress line */}
+          <m.span
+            aria-hidden="true"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 1.6, ease: EASE }}
+            style={{ originY: "top" }}
+            className="pointer-events-none absolute left-0 top-[6px] bottom-0 w-px bg-cyan-500/60 lg:hidden"
+          />
           {phases.map((phase, i) => (
             <m.li
               key={phase.days}
               variants={fadeUp}
-              className={`relative border-l border-white/15 pl-8 lg:pr-8 ${i === 0 ? "lg:border-l-0 lg:pl-0" : "lg:pl-10"}`}
+              className={`relative pl-8 pb-14 last:pb-0 lg:pb-0 lg:pr-8 ${
+                i === 0 ? "lg:pl-0" : "lg:border-l lg:border-white/15 lg:pl-10"
+              }`}
             >
               <span
                 aria-hidden="true"
-                className="absolute -left-[7px] top-1.5 size-[13px] rounded-full border-2 border-cyan-500 bg-navy-950 lg:hidden"
+                className="absolute -left-[6px] top-1.5 size-[13px] rounded-full border-2 border-cyan-500 bg-navy-950 lg:hidden"
               />
               <div className="flex items-center gap-4">
                 <Icon name={phase.icon} size={36} className="text-silver-300" />
