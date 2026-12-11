@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#060d1f"/><path fill="#00c2ff" d="M18 14h30v8H27v7h18v8H27v7h21v8H18z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background -->
+  <rect width="64" height="64" rx="10" fill="#060d1f"/>
+  <!-- E mark: vertical bar + 3 horizontals (top, mid-short, bottom) -->
+  <rect x="16" y="16" width="3" height="32" fill="#00c2ff"/>
+  <rect x="19" y="16" width="20" height="3" fill="#00c2ff"/>
+  <rect x="19" y="30.5" width="13" height="3" fill="#00c2ff"/>
+  <rect x="19" y="45" width="20" height="3" fill="#00c2ff"/>
+</svg>
