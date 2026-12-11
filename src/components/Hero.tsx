@@ -1,10 +1,9 @@
 // Ruta: src/components/Hero.tsx
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
-import { m } from "framer-motion";
+import { useRef, useState } from "react";
+import { m, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import { PARTS, SECTIONS } from "../data/workbook";
 import Eyebrow from "./Eyebrow";
-import Photo, { type PhotoName } from "./Photo";
 import Glyph from "./icons/Glyph";
 import Icon from "./icons/Icon";
 import type { IconName } from "./icons/names";
@@ -16,18 +15,11 @@ const disciplines: { icon: IconName; label: string }[] = [
   { icon: "operations", label: "Operational Optimization" },
 ];
 
-type Slide = { name: PhotoName; alt: string };
-const SLIDES: Slide[] = [
-  { name: "executive",        alt: "Business executive in a dark suit, fastening his jacket" },
-  { name: "analytics-room",   alt: "Executive presenting an analytics dashboard to her team" },
-  { name: "team-aerial",      alt: "Leadership team collaborating around a conference table, overhead view" },
-  { name: "desk-review",      alt: "Two advisors working through documents and laptops at a desk" },
-  { name: "planning-table",   alt: "Strategic planning session with documents and reports on a table" },
-  { name: "charts-overhead",  alt: "Business analysts reviewing performance charts and reports" },
-  { name: "deal-close",       alt: "Two business partners closing a deal with a handshake" },
-  { name: "handshake",        alt: "Two business partners shaking hands" },
-  { name: "insights-overview",alt: "Strategic overview combining data and digital insight" },
-];
+const SLIDES = [
+  { name: "executive",  alt: "Business executive in a dark suit, fastening his jacket" },
+  { name: "boardroom",  alt: "" },
+  { name: "advisory",   alt: "" },
+] as const;
 
 function Line({ children, delay, className = "" }: { children: ReactNode; delay: number; className?: string }) {
   return (
@@ -44,23 +36,21 @@ function Line({ children, delay, className = "" }: { children: ReactNode; delay:
   );
 }
 
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 1, ease: EASE, delay },
-});
 
 export default function Hero() {
-  const [slide, setSlide] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setSlide(s => (s + 1) % SLIDES.length), 5500);
-    return () => clearInterval(id);
-  }, []);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const rawIndex = useTransform(scrollYProgress, [0, 0.33, 0.66, 1], [0, 1, 2, 2]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  useMotionValueEvent(rawIndex, "change", (v) => setActiveIndex(Math.round(v)));
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
 
   return (
     <section
+      ref={sectionRef}
       id="inicio"
       className="relative isolate overflow-hidden bg-navy-950 bg-[radial-gradient(70%_55%_at_85%_0%,rgba(0,194,255,0.10),transparent_70%)]"
     >
@@ -119,44 +109,48 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Photo carousel */}
+        {/* Photo carousel — scroll-driven, 3 images, crossfade */}
         <div className="relative mx-auto w-full max-w-md sm:max-w-lg lg:col-span-5 lg:max-w-none">
-          <m.div
-            initial={{ scale: 1.04, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
-            className="relative overflow-hidden rounded-[1.75rem] shadow-2xl shadow-black/50 ring-1 ring-inset ring-white/[0.08]"
+          <div
+            className="relative overflow-hidden rounded-sm aspect-[3/4] sm:aspect-[4/5]"
+            style={{ maxHeight: 580 }}
           >
-            <div className="relative aspect-4/5 w-full lg:aspect-square">
-              {SLIDES.map((s, i) => (
-                <Photo
-                  key={s.name}
-                  name={s.name}
-                  alt={i === 0 ? s.alt : ""}
-                  priority={i === 0}
-                  sizes="(min-width: 1024px) 38vw, 90vw"
-                  className={`absolute inset-0 h-full w-full object-cover object-[50%_25%] transition-opacity duration-[1500ms] ease-in-out ${
-                    i === slide ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              ))}
-              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-950/65 via-transparent to-navy-950/15" />
-            </div>
-          </m.div>
+            {SLIDES.map((s, i) => (
+              <m.img
+                key={s.name}
+                src={`/images/${s.name}-1600.webp`}
+                srcSet={`/images/${s.name}-800.webp 800w, /images/${s.name}-1600.webp 1600w`}
+                sizes="(min-width: 1024px) 42vw, 90vw"
+                alt={s.alt}
+                width={1600}
+                height={2000}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : undefined}
+                decoding="async"
+                className={`absolute inset-0 h-full w-full scale-[1.08] object-cover transition-opacity duration-[800ms] ease-in-out ${
+                  i === activeIndex ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ translateY: parallaxY }}
+              />
+            ))}
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-950/65 via-transparent to-navy-950/15" />
+          </div>
 
           {/* Workbook card */}
           <m.div
-            {...rise(0.95)}
-            className="absolute -right-2 top-6 w-60 rounded-2xl border border-white/10 bg-navy-950/85 p-5 shadow-2xl shadow-black/30 backdrop-blur-md sm:-right-6 sm:top-10"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.95 }}
+            className="absolute -right-2 bottom-6 w-56 rounded-xl border border-white/10 bg-navy-950/85 p-4 shadow-2xl shadow-black/30 backdrop-blur-md sm:-right-5 sm:bottom-10"
           >
             <div className="flex items-center gap-3">
-              <Icon name="workbook" size={26} className="text-silver-300" />
-              <p className="text-sm font-semibold text-white">Discovery Workbook</p>
+              <Icon name="workbook" size={22} className="text-silver-300" />
+              <p className="text-xs font-semibold text-white">Discovery Workbook</p>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-silver-400">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-silver-400">
               {PARTS.length} parts · {SECTIONS.length} short steps · saves as you go
             </p>
-            <div aria-hidden="true" className="mt-3 flex gap-1">
+            <div aria-hidden="true" className="mt-2.5 flex gap-1">
               {PARTS.map((p, i) => (
                 <span key={p.id} className={`h-1 flex-1 rounded-full ${i < 3 ? "bg-cyan-500" : "bg-white/15"}`} />
               ))}

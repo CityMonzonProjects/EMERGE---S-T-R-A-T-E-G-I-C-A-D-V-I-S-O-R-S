@@ -15,6 +15,8 @@ import NotFound from "./components/NotFound";
 
 // The workbook is a large, self-contained page: load it only when visited
 const DiscoveryPage = lazy(() => import("./components/discovery/DiscoveryPage"));
+// Intro plays once per session; lazy so it doesn't block first paint
+const Intro = lazy(() => import("./components/Intro"));
 
 // No router: the site has a single page plus /discovery and /privacy;
 // anything else is a 404
@@ -27,6 +29,9 @@ function Page({ path }: { path: string }) {
   if (path === "/" || path === "/index.html") {
     return (
       <>
+        <Suspense fallback={null}>
+          <Intro />
+        </Suspense>
         <Navbar />
         <main id="main-content" tabIndex={-1}>
           <Hero />
