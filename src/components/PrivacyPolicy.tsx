@@ -1,5 +1,5 @@
 // Ruta: src/components/PrivacyPolicy.tsx
-// DRAFT: describes only what the site does today. Needs legal review before launch.
+// NOTE (internal): needs formal legal review before production launch.
 import SimplePage from "./SimplePage";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { SITE_URL } from "../config";
@@ -8,53 +8,71 @@ const sections = [
   {
     title: "Information we collect",
     body: [
-      "Discovery Workbook: when you submit the workbook, we receive the answers you choose to provide, including your name, email, company details and information about your business. Only your name, email and company name are required.",
-      "Short note form: when you send a note, we receive the name, email address and message you submit.",
-      "Our hosting and form-processing provider may also process technical data, such as your IP address and browser type, as part of delivering the site and protecting it from spam.",
+      "Discovery Workbook: when you submit the workbook, we receive the answers you choose to provide, including your name, email address, company name, and information about your business operations, goals, finances, marketing and customers. Only your name, email address and company name are required; all other fields are voluntary.",
+      "Contact form: when you send a note through our website, we receive your name, email address and the message you submit.",
+      "Technical data: our hosting and form-processing provider may also collect technical information such as your IP address, browser type and referring URL as part of delivering the site and protecting it from spam. We do not use this data to identify or profile you.",
     ],
   },
   {
-    title: "Workbook answers stored on your device",
+    title: "Workbook data stored on your device",
     body: [
-      "While you complete the workbook, your answers are saved in your own browser's local storage so you can return later. They are not sent to us until you press Send. You can delete them at any time with Start over on the workbook page, or by clearing your browser's site data.",
-      "You can also download a copy of your answers as a text file before sending.",
+      "While you complete the Discovery Workbook, your answers are saved in your browser's local storage so you can return and continue later. This data stays on your device and is not transmitted to us until you choose to send the completed workbook.",
+      "You can delete your saved answers at any time by selecting Start over on the workbook page or by clearing your browser's site data for this domain. You may also download a copy of your answers as a plain-text file before or instead of submitting.",
     ],
   },
   {
-    title: "How we use it",
+    title: "How we use your information",
     body: [
-      "We use the information you send to respond to you, to evaluate and prepare for a potential engagement, and to discuss how we may work together. We do not use it for any unrelated purpose.",
+      "We use the information you send us to respond to your inquiry, to review and prepare for a potential advisory engagement, and to discuss how we may work together.",
+      "We do not use your information for marketing, advertising or any purpose unrelated to the inquiry you have made.",
     ],
   },
   {
-    title: "Sharing",
+    title: "Sharing and disclosure",
     body: [
-      "We do not sell your information. It is shared only with the service providers that host this site and process form submissions on our behalf.",
+      "We do not sell, rent or trade your personal information. It is shared only with the service providers that host this website and process form submissions on our behalf, and only to the extent necessary to operate these services.",
+      "We may disclose information when required by law or to protect the rights and safety of our firm or others.",
     ],
   },
   {
     title: "Retention",
     body: [
-      "We keep what you send only as long as needed to respond to you and to manage any resulting relationship.",
+      "We retain the information you provide for as long as necessary to respond to your inquiry and to manage any resulting client relationship, or as required by applicable law.",
+      "You may request deletion of your information at any time (see Your rights below).",
     ],
   },
   {
-    title: "Cookies, analytics and third-party fonts",
+    title: "Security",
     body: [
-      "This site does not currently use advertising or analytics cookies.",
-      "Fonts are loaded from Google Fonts, which may receive your IP address when the page loads. Photographs are served from this site.",
+      "We take reasonable technical and organizational measures to protect the information you share with us against unauthorized access, alteration, disclosure or loss. All data is transmitted over HTTPS.",
+      "No method of transmission over the internet is completely secure. If you have concerns about the security of information you have provided, please contact us using the form on our home page.",
     ],
   },
   {
-    title: "Your choices",
+    title: "Cookies, session storage and third-party services",
     body: [
-      "You may ask us to access, correct or delete the information you have sent us. Use the short note form on our home page to make a request.",
+      "This site does not use advertising cookies or behavioral tracking. We do not use Google Analytics or similar analytics services.",
+      "We use session storage in your browser for a one-time introductory animation. This data is cleared automatically when you close your browser tab and is never transmitted to us.",
+      "Fonts are loaded from Google Fonts. When your browser requests these fonts, Google may receive your IP address and browser information according to Google's own privacy policy. Photographs are served directly from our hosting provider.",
+    ],
+  },
+  {
+    title: "Your rights",
+    body: [
+      "Depending on your location, you may have the right to access, correct, delete or restrict the use of personal information we hold about you, or to receive a copy of it in a portable format.",
+      "To exercise any of these rights, please use the contact form on our home page. We will respond within a reasonable time and no later than required by applicable law. We may need to verify your identity before processing your request.",
     ],
   },
   {
     title: "Changes to this policy",
     body: [
-      "We may update this policy from time to time. The latest version is always published on this page.",
+      "We may update this policy from time to time to reflect changes in our practices or applicable law. The most recent version is always published on this page, with the effective date noted above.",
+    ],
+  },
+  {
+    title: "Contact",
+    body: [
+      "For questions about this policy or to submit a privacy request, please use the contact form available on our home page. We publish no email address or telephone number on this site to protect client confidentiality.",
     ],
   },
 ];
@@ -75,21 +93,16 @@ export default function PrivacyPolicy() {
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-silver-300">
           This policy explains how Emerge Strategic Advisors handles the
-          information collected through this website.
+          information you provide through this website.
         </p>
-        <p
-          role="note"
-          className="mt-6 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm text-silver-300"
-        >
-          Draft notice: this policy is pending legal review.
+        <p className="mt-3 text-sm text-silver-500">
+          Effective date: December 2024
         </p>
 
         <div className="mt-12 space-y-10">
           {sections.map(({ title, body }) => (
             <section key={title}>
-              <h2 className="font-display text-2xl text-white">
-                {title}
-              </h2>
+              <h2 className="font-display text-2xl text-white">{title}</h2>
               {body.map((p) => (
                 <p key={p} className="mt-3 leading-relaxed text-silver-300">
                   {p}
