@@ -8,12 +8,24 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    # Clickjacking — kept for legacy browsers; CSP frame-ancestors covers modern ones
     X-Frame-Options = "DENY"
+    # Prevent MIME-type sniffing
     X-Content-Type-Options = "nosniff"
+    # Send origin only on cross-site HTTPS requests
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Deny every sensitive browser feature the site does not use
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    # HSTS — 2 years, include subdomains, eligible for browser preload list
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+    # Isolate browsing context from cross-origin openers (no OAuth popups on this site)
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Disable DNS prefetching to reduce information leakage
+    X-DNS-Prefetch-Control = "off"
+    # CSP — 'unsafe-inline' removed from script-src: no inline JS executes in this build
+    # (JSON-LD is a data block, exempt from script-src per CSP spec)
+    # style-src keeps 'unsafe-inline' for framer-motion inline style attributes
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
 
 [[redirects]]
   from = "/*"
