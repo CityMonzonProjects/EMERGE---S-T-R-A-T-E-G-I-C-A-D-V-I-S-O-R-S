@@ -104,12 +104,12 @@ export default function Services() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="mt-16 grid gap-5 lg:grid-cols-12 lg:grid-rows-2"
+          className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2"
         >
           {/* Lead service: full-bleed photo card */}
           <m.article
             variants={fadeUp}
-            className="group relative isolate flex min-h-[32rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-navy-950 p-7 text-white [--icon-accent:var(--color-cyan-400)] sm:p-10 lg:col-span-7 lg:row-span-2 lg:min-h-[40rem]"
+            className="group relative isolate flex min-h-[32rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-navy-950 p-7 text-white [--icon-accent:var(--color-cyan-400)] sm:p-10 md:col-span-2 lg:col-span-7 lg:row-span-2 lg:min-h-[40rem]"
           >
             <Photo
               name={lead.photo}
