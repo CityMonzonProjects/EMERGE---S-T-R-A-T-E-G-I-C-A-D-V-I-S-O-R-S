@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" fill="none">
+  <!-- E mark: 3 horizontal bars + vertical -->
+  <rect x="0" y="4" width="5" height="32" fill="#00c2ff"/>
+  <rect x="0" y="4" width="22" height="5" fill="#00c2ff"/>
+  <rect x="0" y="17.5" width="17" height="5" fill="#00c2ff"/>
+  <rect x="0" y="31" width="22" height="5" fill="#00c2ff"/>
+  <!-- Wordmark -->
+  <text
+    x="34"
+    y="28"
+    font-family="'Merriweather', 'Georgia', serif"
+    font-size="18"
+    font-weight="400"
+    letter-spacing="0.04em"
+    fill="#ffffff"
+  >EMERGE</text>
+  <!-- Tagline -->
+  <text
+    x="34"
+    y="38"
+    font-family="'Open Sans', 'Helvetica Neue', Arial, sans-serif"
+    font-size="7.5"
+    font-weight="400"
+    letter-spacing="0.18em"
+    fill="#8d99ad"
+  >STRATEGIC ADVISORS</text>
+</svg>
