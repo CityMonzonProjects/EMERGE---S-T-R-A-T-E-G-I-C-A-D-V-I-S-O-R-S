@@ -173,7 +173,7 @@ export default function Contact() {
       id="contact"
       className="relative isolate scroll-mt-24 overflow-hidden bg-navy-900 bg-[radial-gradient(60%_50%_at_0%_100%,rgba(0,194,255,0.08),transparent_70%)] py-24 text-white sm:py-32"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-20 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         {/* Photo with a glimpse of the workbook */}
         <m.div
           initial={{ opacity: 0, y: 40 }}
