@@ -1,7 +1,20 @@
 // Ruta: src/components/Hero.tsx
 import type { ReactNode } from "react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { m, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(query).matches
+  );
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const handler = (e: MediaQueryListEvent) => setMatches(e.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, [query]);
+  return matches;
+}
 import { PARTS, SECTIONS } from "../data/workbook";
 import Eyebrow from "./Eyebrow";
 import Glyph from "./icons/Glyph";
@@ -38,6 +51,7 @@ function Line({ children, delay, className = "" }: { children: ReactNode; delay:
 
 
 export default function Hero() {
+  const isMobile = useMediaQuery("(max-width: 1023px)");
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -45,7 +59,9 @@ export default function Hero() {
   });
   const rawIndex = useTransform(scrollYProgress, [0, 0.33, 0.66, 1], [0, 1, 2, 2]);
   const [activeIndex, setActiveIndex] = useState(0);
-  useMotionValueEvent(rawIndex, "change", (v) => setActiveIndex(Math.round(v)));
+  useMotionValueEvent(rawIndex, "change", (v) => {
+    if (!isMobile) setActiveIndex(Math.round(v));
+  });
   const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
 
   return (
@@ -109,30 +125,45 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Photo carousel — scroll-driven, 3 images, crossfade */}
+        {/* Photo carousel — static on mobile, scroll-driven crossfade on desktop */}
         <div className="relative mx-auto w-full max-w-md sm:max-w-lg lg:col-span-5 lg:max-w-none">
           <div
             className="relative overflow-hidden rounded-sm aspect-[3/4] sm:aspect-[4/5]"
-            style={{ maxHeight: 580 }}
+            style={{ maxHeight: isMobile ? 480 : 580 }}
           >
-            {SLIDES.map((s, i) => (
-              <m.img
-                key={s.name}
-                src={`/images/${s.name}-1600.webp`}
-                srcSet={`/images/${s.name}-800.webp 800w, /images/${s.name}-1600.webp 1600w`}
-                sizes="(min-width: 1024px) 42vw, 90vw"
-                alt={s.alt}
+            {isMobile ? (
+              <img
+                src={`/images/${SLIDES[0].name}-1600.webp`}
+                srcSet={`/images/${SLIDES[0].name}-800.webp 800w, /images/${SLIDES[0].name}-1600.webp 1600w`}
+                sizes="90vw"
+                alt={SLIDES[0].alt}
                 width={1600}
                 height={2000}
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchPriority={i === 0 ? "high" : undefined}
+                loading="eager"
+                fetchPriority="high"
                 decoding="async"
-                className={`absolute inset-0 h-full w-full scale-[1.08] object-cover transition-opacity duration-[800ms] ease-in-out ${
-                  i === activeIndex ? "opacity-100" : "opacity-0"
-                }`}
-                style={{ translateY: parallaxY }}
+                className="absolute inset-0 h-full w-full scale-[1.08] object-cover"
               />
-            ))}
+            ) : (
+              SLIDES.map((s, i) => (
+                <m.img
+                  key={s.name}
+                  src={`/images/${s.name}-1600.webp`}
+                  srcSet={`/images/${s.name}-800.webp 800w, /images/${s.name}-1600.webp 1600w`}
+                  sizes="42vw"
+                  alt={s.alt}
+                  width={1600}
+                  height={2000}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : undefined}
+                  decoding="async"
+                  className={`absolute inset-0 h-full w-full scale-[1.08] object-cover transition-opacity duration-[800ms] ease-in-out ${
+                    i === activeIndex ? "opacity-100" : "opacity-0"
+                  }`}
+                  style={{ translateY: parallaxY }}
+                />
+              ))
+            )}
             <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-950/65 via-transparent to-navy-950/15" />
           </div>
 

@@ -7,7 +7,6 @@ import { usePageMeta } from "../../hooks/usePageMeta";
 import { SITE_URL } from "../../config";
 import Glyph from "../icons/Glyph";
 import Icon from "../icons/Icon";
-import type { IconName } from "../icons/names";
 import QuestionField from "./QuestionField";
 import {
   answeredCount,
@@ -319,146 +318,108 @@ export default function DiscoveryPage() {
     );
   } else if (step === WELCOME) {
     view = (
-      <div>
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
-            <p className={eyebrow}>Client Discovery Workbook</p>
-            <div className="mt-5">
-              <Heading headingRef={headingRef}>
-                Let&rsquo;s get a clear picture of your business.
-              </Heading>
+      <div className="mx-auto max-w-xl py-24 sm:py-32">
+        <p className={eyebrow}>Client Discovery Workbook</p>
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="mt-5 font-display text-4xl font-normal leading-[1.08] tracking-tight text-navy-950 outline-none sm:text-5xl"
+        >
+          A clearer picture.<br />
+          <em className="text-cyan-700">A stronger strategy.</em>
+        </h1>
+        <p className="mt-5 max-w-lg text-base leading-relaxed text-navy-800/75 sm:text-lg">
+          This workbook helps us understand your business before we meet.
+          Take your time — your answers shape the conversation.
+        </p>
+
+        {/* Meta bar */}
+        <div className="mt-7 flex flex-wrap gap-6">
+          <span className="flex items-center gap-2 text-sm font-medium text-navy-700">
+            <Icon name="workbook" size={18} />
+            {PARTS.length} parts
+          </span>
+          <span className="flex items-center gap-2 text-sm font-medium text-navy-700">
+            <Icon name="hourglass" size={18} />
+            ~45 min
+          </span>
+          <span className="flex items-center gap-2 text-sm font-medium text-navy-700">
+            <Glyph name="check" size={16} />
+            Auto-saved
+          </span>
+        </div>
+
+        {/* Resume card when returning */}
+        {hasProgress && (
+          <div className="mt-7 rounded-2xl border border-navy-950/10 bg-white p-5 sm:p-6">
+            <p className="font-semibold text-navy-950">Welcome back.</p>
+            <p className="mt-1 text-sm text-navy-800/80">
+              You have answered {answered} of {QUESTION_COUNT} questions. Your progress is saved on
+              this device.
+            </p>
+            <div className="mt-3 h-1 overflow-hidden rounded-full bg-navy-950/10">
+              <div
+                className="h-full rounded-full bg-cyan-700"
+                style={{ width: `${Math.round((answered / QUESTION_COUNT) * 100)}%` }}
+              />
             </div>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-800/85">
-              Thank you for considering Emerge. Before our first conversation, we ask leaders to
-              walk us through their business with this workbook. It is the same one we use in every
-              engagement, and it means our first meeting starts from your reality rather than from
-              generic questions.
-            </p>
+          </div>
+        )}
 
-            {hasProgress ? (
-              <div className="mt-8 rounded-2xl border border-navy-950/10 bg-white p-5 sm:p-6">
-                <p className="font-semibold text-navy-950">Welcome back.</p>
-                <p className="mt-1 text-sm text-navy-800/80">
-                  You have answered {answered} of {QUESTION_COUNT} questions. Your progress was saved
-                  on this device.
-                </p>
-                <div className="mt-3 h-1 overflow-hidden rounded-full bg-navy-950/10">
-                  <div
-                    className="h-full rounded-full bg-cyan-700"
-                    style={{ width: `${Math.round((answered / QUESTION_COUNT) * 100)}%` }}
-                  />
-                </div>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <button type="button" className={btnPrimary} onClick={() => go(lastStep.current || 1)}>
-                    Continue where you left off
-                    <Glyph name="arrowRight" size={18} className="transition-transform group-hover:translate-x-0.5" />
+        {/* CTA block */}
+        <div className="mt-9 flex flex-col items-stretch gap-3 sm:items-start">
+          <button
+            type="button"
+            className="group inline-flex w-full min-h-14 items-center justify-center gap-3 rounded-full bg-cyan-500 px-8 text-base font-semibold text-navy-950 transition-colors hover:bg-cyan-400 sm:w-auto"
+            onClick={() => go(1)}
+          >
+            Begin the workbook
+            <span className="grid size-8 place-items-center rounded-full bg-navy-950 text-cyan-400 transition-transform group-hover:translate-x-0.5">
+              <Glyph name="arrowRight" size={16} />
+            </span>
+          </button>
+
+          {hasProgress && (
+            <>
+              <button
+                type="button"
+                className="inline-flex w-full min-h-14 items-center justify-center gap-2 rounded-full border border-navy-800/20 px-8 text-base font-medium text-navy-800 transition-colors hover:bg-navy-950/5 sm:w-auto"
+                onClick={() => go(lastStep.current || 1)}
+              >
+                Continue where you left off
+                <Glyph name="arrowRight" size={18} />
+              </button>
+              {confirmReset ? (
+                <span className="flex flex-wrap items-center gap-2 text-sm text-navy-900">
+                  Clear all answers?
+                  <button
+                    type="button"
+                    className="rounded-full px-3 py-2 font-semibold text-red-700 hover:bg-red-700/5"
+                    onClick={resetAll}
+                  >
+                    Yes, start over
                   </button>
-                  {confirmReset ? (
-                    <span className="flex flex-wrap items-center gap-2 text-sm text-navy-900">
-                      Clear all answers?
-                      <button type="button" className="rounded-full px-3 py-2 font-semibold text-red-700 hover:bg-red-700/5" onClick={resetAll}>
-                        Yes, start over
-                      </button>
-                      <button type="button" className="rounded-full px-3 py-2 font-semibold hover:bg-navy-950/5" onClick={() => setConfirmReset(false)}>
-                        Keep my answers
-                      </button>
-                    </span>
-                  ) : (
-                    <button type="button" className={btnGhost} onClick={() => setConfirmReset(true)}>
-                      <Glyph name="restart" size={16} />
-                      Start over
-                    </button>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <button type="button" className={btnPrimary} onClick={() => go(1)}>
-                  Begin the workbook
-                  <Glyph name="arrowRight" size={18} className="transition-transform group-hover:translate-x-0.5" />
-                </button>
-                <p className="text-sm text-navy-800/75">Plan for about 45–60 minutes, in one sitting or several.</p>
-              </div>
-            )}
-          </div>
-
-          <figure className="relative lg:col-span-5">
-            <img
-              src="/images/advisory-1600.webp"
-              srcSet="/images/advisory-800.webp 800w, /images/advisory-1600.webp 1600w"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              alt="Two business leaders in conversation at a table by an office window"
-              width={1600}
-              height={1067}
-              className="aspect-4/3 w-full rounded-2xl object-cover lg:aspect-4/5"
-            />
-            <figcaption className="absolute -bottom-6 left-4 right-4 rounded-xl bg-navy-950 p-5 text-white shadow-2xl shadow-navy-950/25 sm:left-auto sm:right-6 sm:w-72 [--icon-accent:var(--color-cyan-500)]">
-              <div className="flex items-center gap-3">
-                <Icon name="workbook" size={28} className="text-silver-300" />
-                <p className="text-sm font-semibold">{PARTS.length} parts · {SECTIONS.length} short steps</p>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-silver-300">
-                Only your name, email and company are required. Everything else is optional.
-              </p>
-            </figcaption>
-          </figure>
-        </div>
-
-        <ul className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-navy-950/10 bg-navy-950/10 sm:grid-cols-2 lg:grid-cols-4">
-          {(
-            [
-            { icon: "conversation", title: "Your own words", text: "Short answers and bullet points are perfect. There are no wrong answers." },
-            { icon: "checklist", title: "Skip freely", text: "Mark anything N/A, skip a section, or note that you'd rather discuss it in person." },
-            { icon: "hourglass", title: "Saves as you go", text: "Progress is kept on this device, so you can stop and return anytime." },
-            { icon: "lock", title: "Confidential", text: "Used only to prepare for our work together. Nothing is sent until you submit." },
-            ] satisfies { icon: IconName; title: string; text: string }[]
-          ).map((item) => (
-            <li key={item.title} className="bg-white p-6">
-              <Icon name={item.icon} size={30} className="text-navy-950" />
-              <p className="mt-4 font-semibold text-navy-950">{item.title}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-navy-800/80">{item.text}</p>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-16 grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="font-display text-3xl font-normal tracking-tight text-navy-950">What we&rsquo;ll cover</h2>
-            <p className="mt-3 leading-relaxed text-navy-800/80">
-              Seven parts, from the basics of your company to how you would like to work with us.
-            </p>
-            <p className="mt-6 text-sm font-semibold text-navy-950">Helpful to have at hand</p>
-            <ul className="mt-2 space-y-1.5 text-sm text-navy-800/80">
-              {[
-                "Approximate revenue and margins",
-                "Your marketing budget by channel",
-                "Sales and customer figures you track",
-                "The names of the tools you use",
-              ].map((t) => (
-                <li key={t} className="flex gap-2">
-                  <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-cyan-700" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ol className="grid gap-px overflow-hidden rounded-2xl border border-navy-950/10 bg-navy-950/10 sm:grid-cols-2 lg:col-span-8">
-            {PARTS.map((part, i) => (
-              <li key={part.id} className="flex gap-4 bg-white p-5 sm:last:odd:col-span-2">
-                <span aria-hidden="true" className="font-display text-2xl italic leading-none text-cyan-700">
-                  {i + 1}
+                  <button
+                    type="button"
+                    className="rounded-full px-3 py-2 font-semibold hover:bg-navy-950/5"
+                    onClick={() => setConfirmReset(false)}
+                  >
+                    Keep my answers
+                  </button>
                 </span>
-                <div>
-                  <p className="font-semibold text-navy-950">{part.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-navy-800/80">{part.summary}</p>
-                  <p className="mt-2 text-xs font-medium uppercase tracking-wider text-navy-800/70">
-                    {part.sections.length} {part.sections.length === 1 ? "step" : "steps"}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+              ) : (
+                <button type="button" className={btnGhost} onClick={() => setConfirmReset(true)}>
+                  <Glyph name="restart" size={16} />
+                  Start over
+                </button>
+              )}
+            </>
+          )}
         </div>
+
+        <p className="mt-4 text-center text-xs text-navy-800/50">
+          Only your name, email and company are required.
+        </p>
       </div>
     );
   } else if (section) {
