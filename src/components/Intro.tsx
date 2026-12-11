@@ -35,7 +35,7 @@ export default function Intro() {
             setVisible(false);
           }
         }}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950"
+        className="fixed inset-0 z-[200] flex items-center justify-center bg-navy-950"
       >
         <div className="flex flex-col items-center">
           {/* Accent line + wordmark on the same row */}
@@ -85,7 +85,7 @@ export default function Intro() {
           initial={{ x: 0 }}
           animate={{ x: "100vw" }}
           transition={wipeTrans}
-          className="fixed left-0 top-0 z-[51] h-full w-px bg-cyan-500/60"
+          className="fixed left-0 top-0 z-[201] h-full w-px bg-cyan-500/60"
         />
       )}
     </>
